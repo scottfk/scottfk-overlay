@@ -9,6 +9,7 @@
 #   (always copies now) and the native module moved to the platform package
 #   @signalapp/libsignal-client-linux; handle both layouts - Claude - scottfk
 # 20261211 - Add @MAINTAINER and function @DESCRIPTIONs (pkgcheck EclassDocError) - Claude - scottfk
+# 20261211 - Document internal variables and _signal-desktop_env (pkgcheck) - Claude - scottfk
 
 # @ECLASS: signal-desktop.eclass
 # @MAINTAINER:
@@ -46,7 +47,15 @@ _SIGNAL_DESKTOP_ECLASS=1
 # "stable" (vX.Y.Z tags) or "beta" (vX.Y.Z-beta.N tags).
 : "${SIGNAL_CHANNEL:=stable}"
 
+# @ECLASS_VARIABLE: PYTHON_COMPAT
+# @INTERNAL
+# @DESCRIPTION:
+# Python versions the build scripts (libsignal node bridge) accept.
 PYTHON_COMPAT=( python3_{12..15} )
+# @ECLASS_VARIABLE: RUST_MIN_VER
+# @INTERNAL
+# @DESCRIPTION:
+# Oldest Rust that builds libsignal.
 RUST_MIN_VER="1.88.0"
 
 inherit desktop git-r3 multiprocessing python-any-r1 rust xdg
@@ -77,7 +86,15 @@ _SIGNAL_OPT="/opt/${_SIGNAL_NAME}"
 HOMEPAGE="https://signal.org/
 	https://github.com/signalapp/Signal-Desktop
 	https://github.com/signalapp/libsignal"
+# @ECLASS_VARIABLE: EGIT_REPO_URI
+# @INTERNAL
+# @DESCRIPTION:
+# Signal-Desktop git repository.
 EGIT_REPO_URI="https://github.com/signalapp/Signal-Desktop.git"
+# @ECLASS_VARIABLE: LIBSIGNAL_REPO_URI
+# @INTERNAL
+# @DESCRIPTION:
+# libsignal git repository, checked out at the version Signal-Desktop pins.
 LIBSIGNAL_REPO_URI="https://github.com/signalapp/libsignal.git"
 
 LICENSE="AGPL-3"
@@ -124,9 +141,15 @@ BDEPEND="
 	>=net-libs/nodejs-24[npm]
 "
 
-# Electron, RingRTC, SQLCipher etc. are upstream binaries
+# @ECLASS_VARIABLE: QA_PREBUILT
+# @INTERNAL
+# @DESCRIPTION:
+# Electron, RingRTC, SQLCipher etc. are upstream binaries.
 QA_PREBUILT="opt/Signal*"
 
+# @FUNCTION: _signal-desktop_env
+# @INTERNAL
+# @DESCRIPTION:
 # Keep every download cache inside the build dir.
 _signal-desktop_env() {
 	export CI=true
