@@ -1,4 +1,4 @@
-# scottfk-ebuilds
+# scottfk-overlay
 
 Personal Gentoo ebuild repository (Portage repo name: `localrepo`), used on my
 desktop. Live/9999 ebuilds, local overrides of `::gentoo` packages, and a few
