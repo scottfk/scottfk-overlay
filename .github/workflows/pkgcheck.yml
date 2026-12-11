@@ -1,0 +1,15 @@
+# 20261211 - Created by Claude (claude.ai, Anthropic) - scottfk
+# Run pkgcheck QA on every push/PR (and on demand) against current ::gentoo.
+name: pkgcheck
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pkgcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pkgcore/pkgcheck-action@v1
