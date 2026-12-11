@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//etc/**)",
+      "Read(//etc/conf.d/**)",
+      "Read(//etc/modprobe.d/**)"
+    ]
+  }
+}

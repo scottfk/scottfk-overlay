@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>scottfk</name>
+	</maintainer>
+	<use>
+		<flag name="experimental">Enable upstream's experimental cargo features (extra builtins, bundled uutils coreutils, load, winnow parser)</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">reubeno/brush</remote-id>
+		<bugs-to>https://github.com/reubeno/brush/issues</bugs-to>
+	</upstream>
+</pkgmetadata>

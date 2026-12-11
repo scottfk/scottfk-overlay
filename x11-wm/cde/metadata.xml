@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>scottfk@gmail.com</email>
+	</maintainer>
+	<use>
+		<flag name="misc-fixed">Use the misc-fixed bitmap font for the interface instead of the mixed default</flag>
+	</use>
+	<upstream>
+		<remote-id type="sourceforge">cdesktopenv</remote-id>
+	</upstream>
+</pkgmetadata>

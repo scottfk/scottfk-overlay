@@ -1,0 +1,4 @@
+PATH="/usr/dt/bin"
+ROOTPATH="/usr/dt/bin"
+LDPATH="/usr/dt/lib"
+MANPATH="/usr/dt/share/man"

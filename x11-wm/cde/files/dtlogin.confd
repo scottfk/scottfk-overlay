@@ -1,0 +1,5 @@
+# Extra options passed to dtlogin (it is always run with -nodaemon).
+#DTLOGIN_OPTS=""
+
+# Locale dtlogin itself runs in (upstream forces C).
+#DTLOGIN_LANG="C"

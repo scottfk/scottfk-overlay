@@ -1,0 +1,46 @@
+Local fixup: genpatches-7.2-6 pulls in the upstream rtmutex rework that
+split rt_mutex_pre_schedule()/rt_mutex_post_schedule() into generic and
+futex-specific variants (kernel/locking/rtmutex_api.c now calls
+rt_mutex_futex_pre_schedule()/rt_mutex_futex_post_schedule() from
+rt_mutex_wait_proxy_lock()). kernel/sched/core.c carries the new pair,
+but ck's MuQSS.c (kernel/sched/MuQSS.c) only has the old pre/post
+schedule hooks, so CONFIG_SCHED_MUQSS builds fail at final link with:
+
+  undefined reference to `rt_mutex_futex_pre_schedule'
+
+Add the missing futex variants to MuQSS.c, mirroring core.c's asserts
+but (like MuQSS's existing rt_mutex_pre_schedule/post_schedule) skipping
+sched_submit_work()/sched_update_worker(), since the futex call sites
+guarantee there is nothing for those to do. Not yet fixed upstream as
+of ck's 7.2-ck1 tag; drop this once a later -ckN release carries it.
+
+--- a/kernel/sched/MuQSS.c
++++ b/kernel/sched/MuQSS.c
+@@ -10485,6 +10485,27 @@
+ #endif
+ }
+
++/*
++ * Used within the futex syscall context, skips sched_submit_work()/
++ * sched_update_worker() because the caller guarantees neither has
++ * anything to do there (see the lockdep asserts).
++ */
++void rt_mutex_futex_pre_schedule(void)
++{
++#ifdef CONFIG_RT_MUTEXES
++	lockdep_assert(!(current->flags & (PF_WQ_WORKER | PF_IO_WORKER)));
++	lockdep_assert(!current->plug);
++	lockdep_assert(!fetch_and_set(current->sched_rt_mutex, 1));
++#endif
++}
++
++void rt_mutex_futex_post_schedule(void)
++{
++#ifdef CONFIG_RT_MUTEXES
++	lockdep_assert(fetch_and_set(current->sched_rt_mutex, 0));
++#endif
++}
++
+ int dl_task_check_affinity(struct task_struct *p __always_unused,
+ 			   const struct cpumask *mask __always_unused)
+ {

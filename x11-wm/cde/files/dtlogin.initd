@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+# 20261001 - Created by Claude (claude.ai, Anthropic) - scottfk
+
+description="CDE login manager (dtlogin)"
+command="/usr/dt/bin/dtlogin"
+command_args="-nodaemon ${DTLOGIN_OPTS}"
+command_background=yes
+pidfile="/run/${RC_SVCNAME}.pid"
+
+depend() {
+	need localmount rpcbind
+	after bootmisc elogind
+	use xfs
+}
+
+start_pre() {
+	# dtlogin's own Xsession wants a sane locale; LANG=C is what upstream's
+	# sysvinit script forces, override in /etc/conf.d/dtlogin if desired.
+	export LANG="${DTLOGIN_LANG:-C}"
+	export PATH="/usr/dt/bin:${PATH}"
+}

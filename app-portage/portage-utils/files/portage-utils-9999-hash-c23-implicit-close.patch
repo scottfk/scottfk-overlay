@@ -1,0 +1,26 @@
+https://github.com/gentoo/portage-utils/blob/main/libq/hash.c
+
+libq/hash.c calls close(fd) but never includes <unistd.h>, only
+"main.h" and "hash.h" (neither of which pulls it in). Went unnoticed
+for years because it was merely a warning, but gcc's default C
+standard moved to C23 (gcc 15+), which removed implicit function
+declarations from the language, so it's now a hard error:
+
+    hash.c: In function 'hash_multiple_file_at_cb':
+    hash.c:307:17: error: implicit declaration of function 'close';
+    did you mean 'pclose'? [-Wimplicit-function-declaration]
+
+Drop this patch (and the local ebuild) once upstream picks up the
+missing include -- check libq/hash.c in the git-r3 checkout first.
+
+--- a/libq/hash.c
++++ b/libq/hash.c
+@@ -12,6 +12,8 @@
+
+ #include "main.h"
+
++#include <unistd.h>
++
+ #include "hash.h"
+
+ void

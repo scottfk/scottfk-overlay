@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>scottfk@gmail.com</email>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">signalapp/Signal-Desktop</remote-id>
+		<remote-id type="github">signalapp/libsignal</remote-id>
+	</upstream>
+</pkgmetadata>

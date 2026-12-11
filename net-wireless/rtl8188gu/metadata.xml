@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>scottfk</name>
+	</maintainer>
+	<longdescription>
+		Out-of-tree, standalone Linux driver for the Realtek RTL8188GU
+		(RTL8710B chipset) 802.11n USB WLAN dongle, maintained by
+		lwfinger. Built and installed against the running kernel via
+		linux-mod-r1; works with sys-kernel/gentoo-kernel-bin since
+		that package ships the build artifacts needed for out-of-tree
+		module compilation. Includes a udev rule (via sys-apps/usb_modeswitch)
+		to auto-switch the dongle out of its initial CD-ROM/storage mode.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">lwfinger/rtl8188gu</remote-id>
+	</upstream>
+</pkgmetadata>

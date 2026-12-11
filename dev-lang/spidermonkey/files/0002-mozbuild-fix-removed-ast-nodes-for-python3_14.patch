@@ -1,0 +1,51 @@
+Subject: [PATCH] mozbuild: fix removed ast nodes for Python 3.14
+
+20260704 - Created by Claude (claude.ai, Anthropic) - scottfk
+
+Python 3.14 removed ast.Str, ast.Num, ast.Bytes, ast.NameConstant and
+the ast.Index/ast.ExtSlice wrappers (deprecated since 3.8/3.9).
+Use ast.Constant and direct slice nodes instead.
+
+--- a/python/mozbuild/mozbuild/frontend/reader.py
++++ b/python/mozbuild/mozbuild/frontend/reader.py
+@@ -470,7 +470,7 @@ class RewriteName(ast.NodeTransformer):
+             return c(
+                 ast.Subscript(
+                     value=c(ast.Name(id=self._global_name, ctx=ast.Load())),
+-                    slice=c(ast.Index(value=c(ast.Str(s=node.id)))),
++                    slice=c(ast.Constant(value=node.id)),
+                     ctx=node.ctx,
+                 )
+             )
+@@ -1044,11 +1044,11 @@
+             value = node.value
+             if isinstance(value, ast.List):
+                 for v in value.elts:
+-                    assert isinstance(v, ast.Str)
+-                    yield v.s
++                    assert isinstance(v, ast.Constant) and isinstance(v.value, str)
++                    yield v.value
+             else:
+-                assert isinstance(value, ast.Str)
+-                yield value.s
++                assert isinstance(value, ast.Constant) and isinstance(value.value, str)
++                yield value.value
+
+         assignments = []
+
+--- a/python/mozbuild/mozbuild/vendor/rewrite_mozbuild.py
++++ b/python/mozbuild/mozbuild/vendor/rewrite_mozbuild.py
+@@ -328,11 +328,9 @@ def _get_target_nodes(node, code, log):
+     if isinstance(node.value, ast.List) and "elts" in node.value._fields:
+         for f in node.value.elts:
+-            if not isinstance(f, ast.Constant) and not isinstance(f, ast.Str):
++            if not isinstance(f, ast.Constant):
+                 log(
+                     "Found non-constant source file name in list: ",
+                     ast_get_source_segment(code, f),
+                 )
+                 return []
+-        return [
+-            f.value if isinstance(f, ast.Constant) else f.s for f in node.value.elts
+-        ]
++        return [f.value for f in node.value.elts]

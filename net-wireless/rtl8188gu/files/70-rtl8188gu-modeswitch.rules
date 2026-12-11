@@ -1,0 +1,8 @@
+# 20260619 - Created by Claude (claude.ai, Anthropic) - scottfk
+#
+# RTL8188GU-based dongles (TP-Link TL-WN725N v3, Tenda W311MI, etc.)
+# enumerate first in "Driver CD-ROM Mode" as 0bda:1a2b and must be
+# switched to WiFi mode (0bda:b711) before this driver will bind.
+# Confirmed working manually via:
+#   usb_modeswitch -K -v 0bda -p 1a2b
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0bda", ATTR{idProduct}=="1a2b", RUN+="/usr/bin/usb_modeswitch -K -v 0bda -p 1a2b"

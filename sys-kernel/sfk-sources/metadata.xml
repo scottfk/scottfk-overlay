@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>scottfk</name>
+	</maintainer>
+	<longdescription>
+		Personal fork of sys-kernel/gentoo-sources with Con Kolivas' ck
+		desktop/scheduler patchset applied on top of the Gentoo patchset.
+		Historically ck published this as a standalone patch file against
+		vanilla sources; since he moved to distributing 7.x-ck as a full
+		git fork of torvalds/linux (github.com/ckolivas/linux), the patch
+		carried here is regenerated from the head of his X.Y-ck branch (he
+		rarely re-tags, but keeps pushing fixes and stable merges there), as
+		a diff from the newest stable tag he has merged to that commit. See
+		files/ for the generated patch and the ebuild header for the exact
+		regeneration command.
+	</longdescription>
+	<use>
+		<flag name="experimental">Apply experimental patches; for more information, see "https://wiki.gentoo.org/wiki/Project:Kernel/Experimental".</flag>
+	</use>
+	<upstream>
+		<remote-id type="cpe">cpe:/o:linux:linux_kernel</remote-id>
+		<remote-id type="github">ckolivas/linux</remote-id>
+	</upstream>
+</pkgmetadata>

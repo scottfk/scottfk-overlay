@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>scottfk</name>
+	</maintainer>
+	<longdescription>
+		Local override of ::gentoo's app-portage/portage-utils-9999,
+		carrying a patch for libq/hash.c's missing &lt;unistd.h&gt;
+		include (implicit declaration of close(), a hard error under
+		gcc's C23 default). See files/ for the patch; drop this
+		override once ::gentoo picks up the fix upstream.
+	</longdescription>
+	<use>
+		<flag name="gpkg">Build GLEP-78 gpkg support in qpkg</flag>
+		<flag name="gtree">Build gtree repository cache support</flag>
+		<flag name="qmanifest">Build qmanifest applet, this adds additional dependencies for GPG, OpenSSL and BLAKE2B hashing</flag>
+	</use>
+	<upstream>
+		<remote-id type="gentoo">proj/portage-utils</remote-id>
+		<remote-id type="github">gentoo/portage-utils</remote-id>
+	</upstream>
+</pkgmetadata>

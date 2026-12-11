@@ -1,0 +1,16 @@
+Local fixup: MuQSS's struct rq is missing the psi_irq_time field that
+vanilla kernel/sched/psi.c (pulled in unmodified via build_muqss.c)
+requires for CONFIG_IRQ_TIME_ACCOUNTING's PSI irq-time accounting.
+Mirrors the prev_irq_time field vanilla already carries alongside it
+in kernel/sched/sched.h. Not yet fixed upstream as of ck's 7.2-ck1 tag;
+drop this once a later -ckN release carries the fix.
+
+--- a/kernel/sched/MuQSS.h
++++ b/kernel/sched/MuQSS.h
+@@ -310,5 +310,6 @@
+ #ifdef CONFIG_IRQ_TIME_ACCOUNTING
+ 	u64 prev_irq_time;
++	u64 psi_irq_time;
+ #endif /* CONFIG_IRQ_TIME_ACCOUNTING */
+ #ifdef CONFIG_PARAVIRT
+ 	u64 prev_steal_time;
