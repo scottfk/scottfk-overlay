@@ -1,6 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 # 20261017 - Created by Claude (claude.ai, Anthropic) - scottfk
+# 20261211 - RDEPEND on virtual/zlib instead of sys-libs/zlib (deprecated) - Claude - scottfk
 
 EAPI=8
 
@@ -42,7 +43,7 @@ RDEPEND="
 	sys-apps/pciutils
 	sys-libs/libxcrypt
 	sys-libs/ncurses-compat:5
-	sys-libs/zlib
+	virtual/zlib
 	sys-process/psmisc
 	x11-apps/setxkbmap
 	x11-apps/xprop

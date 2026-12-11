@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>scottfk@gmail.com</email>
+		<name>scottfk</name>
+	</maintainer>
+	<use>
+		<flag name="infocenter">Pull in <pkg>kde-plasma/kinfocenter</pkg></flag>
+	</use>
+</pkgmetadata>

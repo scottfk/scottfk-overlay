@@ -7,7 +7,4 @@
 	<use>
 		<flag name="suid">Keep the setuid-root bit on the bundled xscreensaver so it can read /etc/shadow to unlock the screen (it has no PAM support)</flag>
 	</use>
-	<upstream>
-		<remote-id type="gitlab">maxxdesktop</remote-id>
-	</upstream>
 </pkgmetadata>

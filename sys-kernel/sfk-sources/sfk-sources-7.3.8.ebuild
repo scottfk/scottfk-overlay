@@ -1,5 +1,6 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
+# 20261211 - DESCRIPTION under 80 chars - Claude - scottfk
 
 EAPI="8"
 ETYPE="sources"
@@ -32,7 +33,7 @@ CK_PV="ck1-gd682b977206c"
 CK_COMMIT="d682b977206c0ce9c6fb9752534dfe7b2bac1c0c"
 CK_BASE="7.3"
 
-DESCRIPTION="Full sources including the Gentoo patchset plus Con Kolivas' ${CK_PV} scheduler/desktop patches"
+DESCRIPTION="Gentoo kernel sources with Con Kolivas' ${CK_PV} patchset"
 HOMEPAGE="https://dev.gentoo.org/~mpagano/genpatches https://github.com/ckolivas/linux"
 SRC_URI="${KERNEL_URI} ${GENPATCHES_URI} ${ARCH_URI}"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"

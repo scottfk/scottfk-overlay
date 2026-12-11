@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-<maintainer type="project">
-	<email>base-system@gentoo.org</email>
-	<name>Gentoo Base System</name>
+<maintainer type="person">
+	<email>scottfk@gmail.com</email>
+	<name>scottfk</name>
 </maintainer>
 <longdescription>
 	rng-tools 6.17 with rngd, rngtest and randstat replaced by rng-tools-rs,

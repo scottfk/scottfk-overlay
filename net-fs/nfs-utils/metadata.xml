@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-	<maintainer type="project">
-		<email>base-system@gentoo.org</email>
-		<name>Gentoo Base System</name>
+	<maintainer type="person">
+		<email>scottfk@gmail.com</email>
+		<name>scottfk</name>
 	</maintainer>
 	<use>
 		<flag name="junction">Enable NFS junction support in nfsref</flag>
@@ -15,6 +15,7 @@
 		<flag name="uuid">Support UUID lookups in rpc.mountd</flag>
 	</use>
 	<upstream>
+		<remote-id type="github">scottfk/nfs-utils-rs</remote-id>
 		<remote-id type="cpe">cpe:/a:linux-nfs:nfs-utils</remote-id>
 		<remote-id type="sourceforge">nfs</remote-id>
 	</upstream>

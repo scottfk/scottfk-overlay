@@ -2,8 +2,8 @@
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
 	<maintainer type="person">
-		<email>dlan@gentoo.org</email>
-		<name>Yixun Lan</name>
+		<email>scottfk@gmail.com</email>
+		<name>scottfk</name>
 	</maintainer>
 	<use>
 		<flag name="ldap">Install LDAP module</flag>
@@ -17,6 +17,7 @@
 		<flag name="sasl">Enable SASL support in the LDAP module</flag>
 	</use>
 	<upstream>
+		<remote-id type="github">scottfk/autofs-rs</remote-id>
 		<remote-id type="cpe">cpe:/a:ibm:autofs</remote-id>
 	</upstream>
 </pkgmetadata>

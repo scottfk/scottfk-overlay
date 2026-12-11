@@ -1,4 +1,6 @@
 # 20260619 - Created by Claude (claude.ai, Anthropic) - scottfk
+# 20261211 - Drop KEYWORDS (live ebuild) and empty IUSE; inherit toolchain-funcs; perl
+#   rewrites moved to files/ - Claude - scottfk
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
@@ -8,7 +10,7 @@ EAPI=8
 # downloads (README: "downloading source as a ZIP file is not
 # supported" -- their build process expects a git checkout). Hence
 # this is a live (-9999) ebuild via git-r3 rather than a versioned one.
-inherit linux-mod-r1 git-r3 udev
+inherit linux-mod-r1 git-r3 toolchain-funcs udev
 
 DESCRIPTION="Out-of-tree driver for the Realtek RTL8188GU (RTL8710B) 802.11n USB WLAN adapter"
 HOMEPAGE="https://github.com/lwfinger/rtl8188gu"
@@ -16,8 +18,6 @@ EGIT_REPO_URI="https://github.com/lwfinger/rtl8188gu.git"
 
 LICENSE="GPL-2"
 SLOT="0"
-KEYWORDS="~amd64"
-IUSE=""
 
 # Driver talks directly to cfg80211 (ioctl_cfg80211.c) rather than
 # mac80211, and is of course USB-only.
@@ -89,13 +89,8 @@ ccflags-y += -I'"${S}"'/include -I'"${S}"'/platform -I'"${S}"'/hal/btc -I'"${S}"
 	#  • set_tx_power:     gained int radio_idx after struct wireless_dev *wdev.
 	#  • get_tx_power:     gained int radio_idx and unsigned int link_id before *dbm.
 	#  • set_monitor_channel: gained struct net_device *dev as 2nd parameter.
-	perl -i -0pe '
-		s/cfg80211_ch_switch_notify\(adapter->pnetdev, &chdef, 0, 0\)/cfg80211_ch_switch_notify(adapter->pnetdev, &chdef, 0)/g;
-		s/(cfg80211_rtw_set_wiphy_params\(struct wiphy \*wiphy, )(u32 changed\))/${1}int radio_idx, $2/g;
-		s/(cfg80211_rtw_set_txpower\(struct wiphy \*wiphy,.*?\t)(enum nl80211_tx_power_setting)/${1}int radio_idx,\n\t$2/s;
-		s/(cfg80211_rtw_get_txpower\(struct wiphy \*wiphy,.*?)(int \*dbm\))/${1}int radio_idx,\n\tunsigned int link_id,\n\t$2/s;
-		s/(cfg80211_rtw_set_monitor_channel\(struct wiphy \*wiphy.*?)(\t, struct cfg80211_chan_def \*chandef)/$1\t, struct net_device *dev\n$2/s;
-	' os_dep/linux/ioctl_cfg80211.c || die
+	perl -i -0p "${FILESDIR}"/rtl8188gu-cfg80211-api.pl \
+		os_dep/linux/ioctl_cfg80211.c || die
 }
 
 src_compile() {

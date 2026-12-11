@@ -5,8 +5,11 @@
 # 20260907 - Swapped Budgie xsession entry for KDE Plasma - Claude - scottfk
 # 20261110 - pushd into ${S} around cargo_live_src_unpack (cargo.eclass regression) - Claude - scottfk
 # 20261111 - Dropped dead seat USE/seatd dep (upstream removed libseat; --features libseat now fails) - Claude - scottfk
-# 20261111 - Removed plasma-yserver xsession entry (SDDM can't launch yserver; it just ran Plasma on Xorg) - Claude - scottfk
+# 20261111 - Removed plasma-yserver xsession entry (SDDM can't launch yserver; it just
+#   ran Plasma on Xorg) - Claude - scottfk
 # 20261111 - Install starty launcher, yserver(1)/starty(1) man pages and setup.md; RDEPEND on xauth - Claude - scottfk
+# 20261211 - Drop KEYWORDS (live ebuild; unmask via package.accept_keywords) - Claude - scottfk
+# 20261211 - Wrap header lines over 120 chars (pkgcheck) - Claude - scottfk
 
 EAPI=8
 
@@ -21,7 +24,6 @@ EGIT_BRANCH="master"
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~amd64"
 
 # Runtime-only: shaderc (glslc) is used at runtime for GLSL→SPIR-V
 # compilation, not at build time.  The Rust crates vendor their own

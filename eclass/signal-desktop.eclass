@@ -8,8 +8,11 @@
 # 20261207 - libsignal 0.108+: build_node_bridge.py dropped --copy-to-prebuilds
 #   (always copies now) and the native module moved to the platform package
 #   @signalapp/libsignal-client-linux; handle both layouts - Claude - scottfk
+# 20261211 - Add @MAINTAINER and function @DESCRIPTIONs (pkgcheck EclassDocError) - Claude - scottfk
 
 # @ECLASS: signal-desktop.eclass
+# @MAINTAINER:
+# scottfk <scottfk@gmail.com>
 # @SUPPORTED_EAPIS: 8
 # @BLURB: Shared live build of Signal-Desktop (stable and beta channels)
 # @DESCRIPTION:
@@ -135,12 +138,17 @@ _signal-desktop_env() {
 }
 
 # @FUNCTION: signal-desktop_pkg_setup
+# @DESCRIPTION:
+# Set up the Python and Rust toolchains.
 signal-desktop_pkg_setup() {
 	python-any-r1_pkg_setup
 	rust_pkg_setup
 }
 
 # @FUNCTION: signal-desktop_src_unpack
+# @DESCRIPTION:
+# Check out the newest (or pinned) tag of the channel and libsignal at the
+# version it pins, and fill the download caches (all network access is here).
 signal-desktop_src_unpack() {
 	_signal-desktop_env
 
@@ -208,6 +216,8 @@ signal-desktop_src_unpack() {
 }
 
 # @FUNCTION: signal-desktop_src_prepare
+# @DESCRIPTION:
+# Record the tag's commit date for build expiry; apply the beta renaming.
 signal-desktop_src_prepare() {
 	default
 
@@ -223,6 +233,8 @@ signal-desktop_src_prepare() {
 }
 
 # @FUNCTION: signal-desktop_src_compile
+# @DESCRIPTION:
+# Build libsignal's Node bridge, then Signal-Desktop itself, offline.
 signal-desktop_src_compile() {
 	_signal-desktop_env
 	export CARGO_NET_OFFLINE=true
@@ -272,6 +284,8 @@ signal-desktop_src_compile() {
 }
 
 # @FUNCTION: signal-desktop_src_install
+# @DESCRIPTION:
+# Install the unpacked Electron app, its launcher, icons and desktop entry.
 signal-desktop_src_install() {
 	# cp keeps the modes electron-builder set; doins would drop +x
 	dodir "${_SIGNAL_OPT}"
@@ -303,6 +317,8 @@ signal-desktop_src_install() {
 }
 
 # @FUNCTION: signal-desktop_pkg_postinst
+# @DESCRIPTION:
+# Update desktop/icon caches and explain build expiry.
 signal-desktop_pkg_postinst() {
 	xdg_pkg_postinst
 	elog "Builds expire 90 days after their release tag; rebuild regularly"

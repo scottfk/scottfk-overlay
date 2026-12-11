@@ -1,10 +1,10 @@
 # 20260701 - Created by Claude (claude.ai, Anthropic) - scottfk
+# 20261211 - Set HOMEPAGE, drop empty SRC_URI (pkgcheck) - Claude - scottfk
 
 EAPI=8
 
 DESCRIPTION="Minimal Plasma X11 desktop meta package (kwin_x11, no Wayland, no systemd)"
-HOMEPAGE=""
-SRC_URI=""
+HOMEPAGE="https://kde.org/plasma-desktop/"
 
 LICENSE="metapackage"
 SLOT="0"

@@ -2,12 +2,8 @@
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
 	<maintainer type="person">
-		<email>sam@gentoo.org</email>
-		<name>Sam James</name>
-	</maintainer>
-	<maintainer type="project">
-		<email>base-system@gentoo.org</email>
-		<name>Gentoo Base System</name>
+		<email>scottfk@gmail.com</email>
+		<name>scottfk</name>
 	</maintainer>
 	<longdescription>
 		Chrony is a pair of programs (chronyd and chronyc) which are used to maintain
@@ -37,6 +33,7 @@
 		<flag name="libtomcrypt">Support different hashes via <pkg>dev-libs/libtomcrypt</pkg></flag>
 	</use>
 	<upstream>
+		<remote-id type="github">scottfk/chrony-rs</remote-id>
 		<remote-id type="cpe">cpe:/a:chrony_project:chrony</remote-id>
 		<remote-id type="gitlab">chrony/chrony</remote-id>
 	</upstream>

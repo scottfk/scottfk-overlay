@@ -1,6 +1,7 @@
 # 20261211 - Created by Claude (claude.ai, Anthropic) - scottfk
 # 20261211 - Bump actions/checkout to v5 (Node 20 deprecation) - Claude - scottfk
 # 20261211 - Skip VisibleVcsPkg: keyworded live ebuilds are intentional here - Claude - scottfk
+# 20261211 - Re-enable VisibleVcsPkg: live ebuilds are now unkeyworded - Claude - scottfk
 # Run pkgcheck QA on every push/PR (and on demand) against current ::gentoo.
 name: pkgcheck
 
@@ -15,6 +16,3 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: pkgcore/pkgcheck-action@v1
-        with:
-          # Keyworded 9999 ebuilds are deliberate in this overlay.
-          args: --keywords=-VisibleVcsPkg

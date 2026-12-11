@@ -1,6 +1,8 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
-# 20261028 - Copied from ::gentoo, dropped -Dilbm=disabled (upstream removed the option in f4a53574, 2026-10-26) - Claude - scottfk
+# 20261028 - Copied from ::gentoo, dropped -Dilbm=disabled (upstream removed the option
+#   in f4a53574, 2026-10-26) - Claude - scottfk
+# 20261211 - Wrap header lines over 120 chars (pkgcheck) - Claude - scottfk
 
 EAPI=8
 
