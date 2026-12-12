@@ -1,6 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 # 20261212 - Created by Claude (claude.ai, Anthropic) - scottfk
+# 20261212 - Rev bump for 4dwm-apply working without a display - Claude - scottfk
 
 EAPI=8
 

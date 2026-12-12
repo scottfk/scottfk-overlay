@@ -2,6 +2,8 @@
 # 4dwm-apply: apply the 4Dwm decoration and Indigo Magic look to the calling
 # user's Plasma (run as yourself, not root; works inside or outside a session).
 # 20261212 - Created by Claude (claude.ai, Anthropic) - scottfk
+# 20261212 - Apply color scheme offscreen when there is no display, fail if
+#   it did not take instead of masking errors with || true - Claude - scottfk
 set -euo pipefail
 
 font='IBM Plex Sans,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1'
@@ -19,8 +21,17 @@ if have_bus org.kde.kded6; then
 	qdbus6 org.kde.kded6 /kded unloadModule lookandfeelautoswitcher >/dev/null || true
 fi
 
-# Exits nonzero when the scheme is already current.
-plasma-apply-colorscheme IndigoMagic || true
+# Without a display (a tty, or before the first login on a rebuilt system) the
+# xcb platform plugin aborts; offscreen still writes kdeglobals correctly.
+if [[ -z ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]]; then
+	QT_QPA_PLATFORM=offscreen plasma-apply-colorscheme IndigoMagic 2>/dev/null
+else
+	plasma-apply-colorscheme IndigoMagic
+fi
+if [[ $(kreadconfig6 --file kdeglobals --group General --key ColorScheme) != IndigoMagic ]]; then
+	echo "applying the IndigoMagic color scheme failed" >&2
+	exit 1
+fi
 
 # Weight 500 with no style name: a style name like "Medium" overrides italic.
 kwriteconfig6 --notify --file kdeglobals --group WM --key activeFont "${font}"
