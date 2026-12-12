@@ -11,4 +11,7 @@
 		left-justified italic titles, plus the IRIX Indigo Magic color scheme
 		taken from MaXX's GAMMA_1_7 palette. 4dwm-apply sets them for a user.
 	</longdescription>
+	<upstream>
+		<remote-id type="github">scottfk/scottfk-overlay</remote-id>
+	</upstream>
 </pkgmetadata>
