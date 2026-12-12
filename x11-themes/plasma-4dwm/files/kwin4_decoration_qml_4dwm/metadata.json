@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "KWin/Decoration",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "scottfk@gmail.com",
+                "Name": "scottfk (with Claude)"
+            }
+        ],
+        "Description": "Motif/mwm-style frame with SGI 4Dwm italic titles: window-menu line, little box and big box buttons",
+        "Id": "kwin4_decoration_qml_4dwm",
+        "License": "GPL-2.0-or-later",
+        "Name": "4Dwm",
+        "Version": "1.0"
+    },
+    "X-KWin-Config-TranslationDomain": "aurorae"
+}

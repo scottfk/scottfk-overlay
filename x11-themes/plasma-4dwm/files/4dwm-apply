@@ -1,0 +1,35 @@
+#!/bin/bash
+# 4dwm-apply: apply the 4Dwm decoration and Indigo Magic look to the calling
+# user's Plasma (run as yourself, not root; works inside or outside a session).
+# 20261212 - Created by Claude (claude.ai, Anthropic) - scottfk
+set -euo pipefail
+
+font='IBM Plex Sans,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1'
+
+[[ ${EUID} -eq 0 ]] && { echo "run as your own user, not root" >&2; exit 1; }
+
+have_bus() { qdbus6 "$1" >/dev/null 2>&1; }
+
+# Plasma's automatic light/dark Global Theme switch resets the color scheme and
+# decoration; the kded module reads its setting only at startup, so pin it off.
+kwriteconfig6 --notify --file kdeglobals --group KDE --key AutomaticLookAndFeel false
+kwriteconfig6 --file kded5rc --group Module-lookandfeelautoswitcher --key autoload false
+if have_bus org.kde.kded6; then
+	qdbus6 org.kde.kded6 /kded setModuleAutoloading lookandfeelautoswitcher false >/dev/null
+	qdbus6 org.kde.kded6 /kded unloadModule lookandfeelautoswitcher >/dev/null || true
+fi
+
+# Exits nonzero when the scheme is already current.
+plasma-apply-colorscheme IndigoMagic || true
+
+# Weight 500 with no style name: a style name like "Medium" overrides italic.
+kwriteconfig6 --notify --file kdeglobals --group WM --key activeFont "${font}"
+
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme kwin4_decoration_qml_4dwm
+if have_bus org.kde.KWin; then
+	qdbus6 org.kde.KWin /KWin reconfigure
+fi
+
+echo "4Dwm + Indigo Magic applied."
+echo "Firefox: set browser.tabs.inTitlebar=0 in about:config so 4Dwm frames it."

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>scottfk@gmail.com</email>
+		<name>scottfk</name>
+	</maintainer>
+	<longdescription>
+		A Plasma 6 QML window decoration matched to Motif 2.5.2 mwm (bevels,
+		window-menu line, little box and big box gadgets) with SGI 4Dwm
+		left-justified italic titles, plus the IRIX Indigo Magic color scheme
+		taken from MaXX's GAMMA_1_7 palette. 4dwm-apply sets them for a user.
+	</longdescription>
+</pkgmetadata>
