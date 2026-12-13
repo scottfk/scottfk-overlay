@@ -10,7 +10,11 @@
 		window-menu line, little box and big box gadgets) with SGI 4Dwm
 		left-justified italic titles, plus the IRIX Indigo Magic color scheme
 		taken from MaXX's GAMMA_1_7 palette. 4dwm-apply sets them for a user.
+		Optional SDDM greeter themes in the IRIX login and CDE dtlogin styles.
 	</longdescription>
+	<use>
+		<flag name="sddm">Install the 4Dwm IRIX (clogin) and 4Dwm CDE (dtlogin) themes for <pkg>gui-apps/sddm</pkg></flag>
+	</use>
 	<upstream>
 		<remote-id type="github">scottfk/scottfk-overlay</remote-id>
 	</upstream>

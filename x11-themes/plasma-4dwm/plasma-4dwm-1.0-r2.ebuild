@@ -2,6 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # 20261212 - Created by Claude (claude.ai, Anthropic) - scottfk
 # 20261212 - Rev bump for 4dwm-apply working without a display - Claude - scottfk
+# 20261213 - Add 4Dwm IRIX (clogin) and CDE (dtlogin) SDDM themes behind USE=sddm - Claude - scottfk
 
 EAPI=8
 
@@ -12,6 +13,7 @@ S="${WORKDIR}"
 LICENSE="GPL-2+"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="+sddm"
 
 RDEPEND="
 	dev-qt/qttools:6[qdbus]
@@ -19,6 +21,10 @@ RDEPEND="
 	kde-plasma/aurorae:6
 	kde-plasma/plasma-workspace:6
 	media-fonts/ibm-plex
+	sddm? (
+		dev-qt/qtdeclarative:6
+		gui-apps/sddm
+	)
 "
 
 src_install() {
@@ -29,10 +35,23 @@ src_install() {
 	doins "${FILESDIR}"/IndigoMagic.colors
 
 	dobin "${FILESDIR}"/4dwm-apply
+
+	if use sddm; then
+		insinto /usr/share/sddm/themes
+		doins -r "${FILESDIR}"/sddm/4dwm-irix "${FILESDIR}"/sddm/4dwm-cde
+	fi
 }
 
 pkg_postinst() {
 	elog "Run 4dwm-apply as your own user to select the decoration, color"
 	elog "scheme and IBM Plex Sans title font, and to pin off Plasma's"
 	elog "automatic light/dark theme switching (which would reset them)."
+	if use sddm; then
+		elog
+		elog "To use an SDDM theme, set it in /etc/sddm.conf.d/, e.g.:"
+		elog "  [Theme]"
+		elog "  Current=4dwm-irix    (or 4dwm-cde)"
+		elog "Preview one without logging out:"
+		elog "  sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/4dwm-irix"
+	fi
 }

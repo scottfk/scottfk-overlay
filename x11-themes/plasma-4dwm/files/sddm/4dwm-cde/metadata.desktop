@@ -1,0 +1,14 @@
+[SddmGreeterTheme]
+Name=4Dwm CDE
+Description=CDE login manager (dtlogin) look: user name, then password, with OK/Start Over/Options/Help
+Author=scottfk
+License=GPL-2.0-or-later
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/scottfk/scottfk-overlay
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=4dwm-cde
+Theme-API=2.0
+QtVersion=6

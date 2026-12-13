@@ -1,0 +1,14 @@
+[SddmGreeterTheme]
+Name=4Dwm IRIX
+Description=IRIX 6.5 Indigo Magic login (clogin) look, with 4Dwm window frame and user faces
+Author=scottfk
+License=GPL-2.0-or-later
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/scottfk/scottfk-overlay
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=4dwm-irix
+Theme-API=2.0
+QtVersion=6
