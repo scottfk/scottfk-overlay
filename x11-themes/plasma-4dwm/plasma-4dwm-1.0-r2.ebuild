@@ -3,6 +3,7 @@
 # 20261212 - Created by Claude (claude.ai, Anthropic) - scottfk
 # 20261212 - Rev bump for 4dwm-apply working without a display - Claude - scottfk
 # 20261213 - Add 4Dwm IRIX (clogin) and CDE (dtlogin) SDDM themes behind USE=sddm - Claude - scottfk
+# 20261213 - Keep the themes' shared Motif widgets once in files/sddm/common (pkgcheck DuplicateFiles) - Claude - scottfk
 
 EAPI=8
 
@@ -37,8 +38,13 @@ src_install() {
 	dobin "${FILESDIR}"/4dwm-apply
 
 	if use sddm; then
-		insinto /usr/share/sddm/themes
-		doins -r "${FILESDIR}"/sddm/4dwm-irix "${FILESDIR}"/sddm/4dwm-cde
+		local theme
+		for theme in 4dwm-irix 4dwm-cde; do
+			insinto /usr/share/sddm/themes/${theme}
+			doins -r "${FILESDIR}"/sddm/${theme}/.
+			# Motif widgets shared by both themes.
+			doins "${FILESDIR}"/sddm/common/*.qml
+		done
 	fi
 }
 
