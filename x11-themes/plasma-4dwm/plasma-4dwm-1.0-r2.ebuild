@@ -3,7 +3,7 @@
 # 20261212 - Created by Claude (claude.ai, Anthropic) - scottfk
 # 20261212 - Rev bump for 4dwm-apply working without a display - Claude - scottfk
 # 20261213 - Add 4Dwm IRIX (clogin) and CDE (dtlogin) SDDM themes behind USE=sddm - Claude - scottfk
-# 20261213 - Keep the themes' shared Motif widgets once in files/sddm/common (pkgcheck DuplicateFiles) - Claude - scottfk
+# 20261213 - Shared SDDM Motif widgets in files/sddm/common (DuplicateFiles) - Claude - scottfk
 
 EAPI=8
 
